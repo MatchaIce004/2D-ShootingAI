@@ -2,34 +2,36 @@ using UnityEngine;
 
 public class EnemyShoot : MonoBehaviour
 {
-
-    //現在未使用
-    
-    public Transform player;
     public Transform firePoint;
     public GameObject bulletPrefab;
+    public Information info;
 
-    public float fireInterval = 1.5f;
-    float timer;
+    void Start()
+    {
+        if (info == null)
+        {
+            info = GetComponent<Information>();
+        }   
+    }
 
     void Update()
     {
         if (!GameManager.roundActive) return;
+        if (info == null) return;
+        if (info.player == null) return;
 
         LookAtPlayer();
 
-        timer += Time.deltaTime;
-
-        if (timer >= fireInterval)
+        if (info.CanShoot)
         {
             Shoot();
-            timer = 0f;
+            info.ConsumeShotCooldown();
         }
     }
 
     void LookAtPlayer()
     {
-        Vector2 dir = player.position - transform.position;
+        Vector2 dir = info.player.position - transform.position;
         float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
 
         transform.rotation = Quaternion.Euler(0,0,angle - 90f);

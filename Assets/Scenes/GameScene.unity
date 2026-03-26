@@ -432,6 +432,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bulletPrefab: {fileID: 1038320435483827755, guid: 98c64742dce04124ba039aaf3f5fe776, type: 3}
   firePoint: {fileID: 1385219261}
+  moveSpreadAngle: 12
 --- !u!114 &461766203
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -900,8 +901,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 10, y: 10, z: 10}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 314354535}
   - {fileID: 489665492}
@@ -968,7 +969,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 5
+  orthographic size: 10
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -995,7 +996,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1074,6 +1075,9 @@ GameObject:
   - component: {fileID: 2108860018}
   - component: {fileID: 2108860020}
   - component: {fileID: 2108860021}
+  - component: {fileID: 2108860022}
+  - component: {fileID: 2108860024}
+  - component: {fileID: 2108860025}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Enemy
@@ -1184,26 +1188,61 @@ MonoBehaviour:
   m_GameObject: {fileID: 2108860016}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1054ebc2d1c92e34ba4095cae19c9e89, type: 3}
+  m_Script: {fileID: 11500000, guid: 52b7be8de7857844eae2161cdf523769, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerTransform: {fileID: 461766197}
-  enemyRb: {fileID: 2108860018}
-  playerRb: {fileID: 461766199}
-  enemyHealth: {fileID: 2108860020}
-  decisionInterval: 0.2
-  enableDebugLog: 1
-  moveSpeed: 2
-  dodgeSpeed: 8
-  dodgeDuration: 0.25
-  dodgeCooldown: 0.8
-  minX: -8
-  maxX: 8
-  minY: -4.5
-  maxY: 4.5
   firePoint: {fileID: 1867036870}
   bulletPrefab: {fileID: 1038320435483827755, guid: 98c64742dce04124ba039aaf3f5fe776, type: 3}
-  fireInterval: 1.5
+  info: {fileID: 2108860024}
+--- !u!114 &2108860022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2108860016}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbe0d98e862bcb04191e7818611c8664, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  moveSpeed: 3
+--- !u!114 &2108860024
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2108860016}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1eb9fb886f08fd1439a3d9a42a851a7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: 461766197}
+  shootCooldown: 1.5
+  nearDistance: 3
+  farDistance: 8
+  bulletCheckRadius: 6
+  bulletDangerDot: 0.8
+  showDebugText: 1
+--- !u!114 &2108860025
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2108860016}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e851906a9828df4fbab3c88f62b07c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  information: {fileID: 2108860024}
+  enemyMove: {fileID: 2108860022}
+  health: {fileID: 0}
+  autoSelectInterval: 0.5
+  survivalRewardInterval: 0.5
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

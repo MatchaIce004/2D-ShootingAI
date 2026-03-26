@@ -1,9 +1,12 @@
 using UnityEngine;
+using System;
 
 public class Health : MonoBehaviour
 {
     public int maxHP = 5;
     public int currentHP;
+
+    public Action<int> Damaged;
 
     void Awake()
     {
@@ -13,6 +16,11 @@ public class Health : MonoBehaviour
     public void TakeDamage(int damage)
     {
         currentHP -= damage;
+
+        if (Damaged != null)
+        {
+            Damaged.Invoke(damage);
+        }
 
         if (currentHP <= 0)
         {

@@ -6,6 +6,8 @@ public class PlayerMove : MonoBehaviour
     Rigidbody2D rb;
     Vector2 input;
 
+    public bool IsMoving => input != Vector2.zero;
+
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
